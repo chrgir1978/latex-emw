@@ -1,0 +1,801 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=18mm,footskip=16mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{fancyhdr}
+
+\sisetup{per-mode=symbol}
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lfoot{\footnotesize Acronyms: POC = proof of concept; RF = radio frequency; PC = personal computer; PA = power amplifier.}
+\rfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\title{\textbf{Concise analytical and experimental summary}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\section*{A) Analytical solution of the Amp\`ere--Maxwell and Faraday equations}
+% ============================================================
+
+The fields satisfy
+\[
+\frac{\partial \overrightarrow B}{\partial t}
+=
+-\overrightarrow\nabla\wedge\overrightarrow E,
+\qquad
+\frac{\partial\overrightarrow E}{\partial t}
++
+\frac{1}{\epsilon_0}\vec{\jmath}
+=
+c^2\overrightarrow\nabla\wedge\overrightarrow B.
+\]
+
+The axial--temporal function satisfies
+\[
+\boxed{
+\eta_{tt}
+=
+c^2\left(\eta_{zz}-\kappa^2\eta\right),
+}
+\qquad
+\bar\eta=\int\eta\,dt,
+\]
+with
+\[
+\boxed{
+\kappa^2=\hat\kappa^2-\check\kappa^2,
+\qquad
+l^2=\hat l^2-\check l^2.
+}
+\]
+The integration constant in $\bar\eta$ is chosen consistently so that
+\[
+\eta_t=c^2\left(\bar\eta_{zz}-\kappa^2\bar\eta\right).
+\]
+
+\subsection*{Case $m=1$: generic localized solution, with arbitrary $l$}
+
+For $m=1$, no condition $l=m-1$ is required. The integer $l$ remains arbitrary, subject only to
+\[
+\boxed{l^2=\hat l^2-\check l^2.}
+\]
+The localized transverse function is
+\[
+\boxed{
+X(r,\theta)
+=
+\left\{
+\begin{array}{l}
+\cos(l\theta),\\
+\sin(l\theta)
+\end{array}
+\right\}
+J_{\hat l}(\hat\kappa r)
+\mathfrak{Re}\!\left(
+Y_{i\check l}(i\check\kappa r)
+\right).
+}
+\]
+The magnetic field is
+\[
+\boxed{
+\overrightarrow B
+=
+\eta
+\left(
+\frac{1}{r}\frac{\partial X}{\partial\theta}\,
+\overrightarrow e_{1,r}
+-
+\frac{\partial X}{\partial r}\,
+\overrightarrow e_{1,\theta}
+\right).
+}
+\]
+The electric field is
+\[
+\boxed{
+\overrightarrow E
+=
+c^2\bar\eta_z
+\left(
+\frac{\partial X}{\partial r}\,
+\overrightarrow e_{1,r}
++
+\frac{1}{r}\frac{\partial X}{\partial\theta}\,
+\overrightarrow e_{1,\theta}
+\right)
++
+c^2(\hat\kappa^2-\check\kappa^2)\bar\eta X\,
+\overrightarrow e_z.
+}
+\]
+Using the differential equations satisfied by the two radial factors, Amp\`ere--Maxwell gives
+\[
+\boxed{
+\vec{\jmath}
+=
+-\frac{2\eta}{\mu_0}
+\frac{\partial J_{\hat l}(\hat\kappa r)}{\partial r}
+\frac{\partial\mathfrak{Re}\!\left(
+Y_{i\check l}(i\check\kappa r)
+\right)}{\partial r}
+\left\{
+\begin{array}{l}
+\cos(l\theta),\\
+\sin(l\theta)
+\end{array}
+\right\}
+\overrightarrow e_z.
+}
+\]
+Thus, for $m=1$, the localized solution is generic in $l$; in particular, $l$ does not have to vanish.
+
+\subsection*{Case $m>1$: localized solution under the constraint $l=m-1$}
+
+For $m>1$, the cancellation of the additional first radial derivatives leads to the constraint
+\[
+\boxed{l=m-1.}
+\]
+Together with
+\[
+\boxed{l^2=\hat l^2-\check l^2,}
+\]
+this gives
+\[
+\boxed{\hat l^2-\check l^2=(m-1)^2.}
+\]
+The localized radial function is
+\[
+\boxed{
+X(r)
+=
+J_{\hat l/m}(\hat\kappa r)\,
+\mathfrak{Re}\!\left(
+Y_{i\check l/m}(i\check\kappa r)
+\right).
+}
+\]
+The magnetic field is
+\[
+\boxed{
+\overrightarrow B
+=
+-\eta
+\left(
+\frac{\partial X}{\partial r}
++
+\frac{l}{mr}X
+\right)
+\overrightarrow e_{1,\theta}.
+}
+\]
+The electric field is
+\[
+\boxed{
+\begin{aligned}
+\overrightarrow E
+={}&
+c^2\bar\eta_z
+\left(
+\frac{\partial X}{\partial r}
++
+\frac{l}{mr}X
+\right)
+\overrightarrow e_{1,r}
+\\[1mm]
+&+
+c^2\kappa^2\bar\eta
+\left[
+X(r)
+-
+\frac{l}{m}
+\int_r^{+\infty}\frac{X(s)}{s}\,ds
+\right]
+\overrightarrow e_z.
+\end{aligned}
+}
+\]
+The upper limit $+\infty$ fixes the integration constant so that the longitudinal electric component remains localized and tends to zero for $r\to+\infty$.
+
+Direct substitution into Amp\`ere--Maxwell gives
+\[
+\boxed{
+\vec{\jmath}
+=
+-\frac{\eta}{\mu_0}
+\left[
+\frac{\partial^2X}{\partial r^2}
++
+\frac{m+l}{mr}\frac{\partial X}{\partial r}
++
+\kappa^2X
+-
+\frac{l\kappa^2}{m}
+\int_r^{+\infty}\frac{X(s)}{s}\,ds
+\right]
+\overrightarrow e_z.
+}
+\]
+Using the differential equations satisfied by the two radial factors, the same current density can also be written as
+\[
+\boxed{
+\begin{aligned}
+\vec{\jmath}
+={}&
+-\frac{\eta}{\mu_0}
+\Bigg[
+2
+\frac{\partial J_{\hat l/m}(\hat\kappa r)}{\partial r}
+\frac{\partial\mathfrak{Re}\!\left(
+Y_{i\check l/m}(i\check\kappa r)
+\right)}{\partial r}
+\\[1mm]
+&\qquad
++
+\frac{l}{mr}\frac{\partial X}{\partial r}
++
+\frac{l^2}{m^2r^2}X
+-
+\frac{l\kappa^2}{m}
+\int_r^{+\infty}\frac{X(s)}{s}\,ds
+\Bigg]
+\overrightarrow e_z.
+\end{aligned}
+}
+\]
+
+\subsection*{Case $m>n\geq1$: generalized localized branch under the constraint $l=m-n$}
+
+The previous $m>1$ solution can be generalized by introducing a second positive integer $n$ and imposing
+\[
+\boxed{l=m-n,\qquad m>n\geq1.}
+\]
+Together with
+\[
+\boxed{l^2=\hat l^2-\check l^2,}
+\]
+this gives
+\[
+\boxed{\hat l^2-\check l^2=(m-n)^2.}
+\]
+The localized radial factor remains
+\[
+\boxed{
+X(r)
+=
+J_{\hat l/m}(\hat\kappa r)\,
+\mathfrak{Re}\!\left(
+Y_{i\check l/m}(i\check\kappa r)
+\right).
+}
+\]
+Define the corrected radial function
+\[
+\boxed{
+\Phi(r)
+=
+X(r)
+-
+\frac{l}{m}
+\int_r^{+\infty}\frac{X(s)}{s}\,ds,
+}
+\]
+so that
+\[
+\boxed{
+\Phi_r
+=
+X_r+
+\frac{l}{mr}X.
+}
+\]
+For the cosine branch, let
+\[
+\boxed{
+\Theta_n(\theta)=\cos\!\big((n-1)\theta\big),
+\qquad
+\Psi(r,\theta)=\Phi(r)\Theta_n(\theta).
+}
+\]
+For $n>1$, the independent sine branch is obtained by replacing $\cos((n-1)\theta)$ with $\sin((n-1)\theta)$ throughout.
+Then the magnetic field can be written compactly as
+\[
+\boxed{
+\overrightarrow B
+=
+\eta
+\left(
+\frac{1}{r}\frac{\partial\Psi}{\partial\theta}\,
+\overrightarrow e_{1,r}
+-
+\frac{\partial\Psi}{\partial r}\,
+\overrightarrow e_{1,\theta}
+\right).
+}
+\]
+The electric field is
+\[
+\boxed{
+\overrightarrow E
+=
+c^2\bar\eta_z
+\left(
+\frac{\partial\Psi}{\partial r}\,
+\overrightarrow e_{1,r}
++
+\frac{1}{r}\frac{\partial\Psi}{\partial\theta}\,
+\overrightarrow e_{1,\theta}
+\right)
++
+c^2\kappa^2\bar\eta\Psi\,
+\overrightarrow e_z.
+}
+\]
+Direct substitution into Amp\`ere--Maxwell gives the purely axial current density
+\[
+\boxed{
+\vec{\jmath}
+=
+-\frac{\eta}{\mu_0}
+\left[
+\Phi_{rr}
++
+\frac{1}{r}\Phi_r
++
+\left(
+\kappa^2-
+\frac{(n-1)^2}{r^2}
+\right)\Phi
+\right]
+\Theta_n(\theta)\,
+\overrightarrow e_z.
+}
+\]
+Equivalently,
+\[
+\boxed{
+\vec{\jmath}
+=
+-\frac{\eta}{\mu_0}
+\left(\Delta_\perp\Psi+\kappa^2\Psi\right)
+\overrightarrow e_z.
+}
+\]
+These fields satisfy Faraday and Amp\`ere--Maxwell exactly whenever
+\[
+\boxed{
+\eta_{tt}=c^2\left(\eta_{zz}-\kappa^2\eta\right),
+\qquad
+\eta_t=c^2\left(\bar\eta_{zz}-\kappa^2\bar\eta\right).
+}
+\]
+For $n=1$, one has $l=m-1$ and $\Theta_1=1$, so the cosine branch above reduces exactly to the preceding $m>1$ solution. The genuinely new branches therefore correspond to $m>n>1$.
+
+For finite electromagnetic energy, the radial localization at infinity requires
+\[
+\boxed{\check\kappa>0,}
+\]
+and regularity at the axis requires
+\[
+\boxed{\hat l>0.}
+\]
+For $n>1$, the terms proportional to $\Phi/r$ introduce one additional condition. Since $X(r)\to0$ as $r\to0$ for $\hat l>0$, finite energy requires
+\[
+\boxed{\Phi(0)=0,}
+\]
+which is equivalent to
+\[
+\boxed{
+\int_0^{+\infty}\frac{X(s)}{s}\,ds=0.
+}
+\]
+Thus, for a prescribed ratio
+\[
+\boxed{\lambda=\frac{\hat\kappa}{\check\kappa},}
+\]
+the parameters $\hat l$ and $\check l$ are no longer freely chosen: they must satisfy simultaneously
+\[
+\boxed{
+\hat l^2-\check l^2=(m-n)^2,
+\qquad
+\int_0^{+\infty}
+\frac{
+J_{\hat l/m}(\hat\kappa r)
+\mathfrak{Re}\!\left(Y_{i\check l/m}(i\check\kappa r)\right)
+}{r}\,dr
+=0.
+}
+\]
+A common radial rescaling
+\[
+(\hat\kappa,\check\kappa)
+\longrightarrow
+(s\hat\kappa,s\check\kappa)
+\]
+leaves the second constraint unchanged; only the ratio $\lambda$ enters the selection of the admissible pair $(\hat l,\check l)$.
+
+% ============================================================
+\section*{B) Electromagnetic energy and why it is finite}
+% ============================================================
+
+The electromagnetic energy is
+\[
+\boxed{
+\mathrm{Energy}(t)
+=
+\frac{1}{2\mu_0}
+\int_{z_{\min}}^{z_{\max}}\!\int_0^{2\pi}\!\int_0^{+\infty}
+\left(
+\frac{|\overrightarrow E|^2}{c^2}
++
+|\overrightarrow B|^2
+\right)
+\,r\,dr\,d\theta\,dz.
+}
+\]
+The axial interval is finite, so the non-trivial convergence question is the radial integral over $(0,+\infty)$.
+
+For the localized radial factor,
+\[
+J_{\hat l/m}(\hat\kappa r)
+\mathfrak{Re}\!\left(Y_{i\check l/m}(i\check\kappa r)\right),
+\]
+the ordinary Bessel factor behaves close to the axis as
+\[
+J_{\hat l/m}(\hat\kappa r)
+\sim
+r^{\hat l/m},
+\]
+while the real part of the imaginary-order $Y$ factor has bounded oscillatory magnitude. Hence the dominant transverse derivatives scale as
+\[
+\partial_r X,
+\ \frac{1}{r}\partial_\theta X
+=
+\mathcal O\!\left(r^{\hat l/m-1}\right).
+\]
+The strongest radial contribution to the energy therefore behaves as
+\[
+r\,|\partial_rX|^2dr
+\sim
+r^{2\hat l/m-1}\,dr.
+\]
+For $m\geq1$, this is locally integrable at $r=0$ whenever
+\[
+\boxed{\hat l>0.}
+\]
+The convergence is also global in the radial direction whenever
+\[
+\boxed{\check \kappa>0.}
+\]
+Indeed, for large $r$
+\[
+J_{\hat l/m}(\hat\kappa r)
+=
+\mathcal O\!\left(r^{-1/2}\right),
+\]
+whereas the localizing factor decreases exponentially,
+\[
+\mathfrak{Re}\!\left(Y_{i\check l/m}(i\check\kappa r)\right)
+=
+\mathcal O\!\left(\frac{e^{-\check\kappa r}}{\sqrt r}\right).
+\]
+Consequently,
+\[
+X
+=
+\mathcal O\!\left(\frac{e^{-\check\kappa r}}{r}\right),
+\]
+and its radial derivatives have the same exponential localization up to algebraic factors. Moreover,
+\[
+\int_r^{+\infty}\frac{X(s)}{s}\,ds
+\]
+inherits the same exponential localization. Therefore every radial contribution appearing in the generic $m>1$ fields and in the $m=1$ fields is square-integrable, and the energy integral converges over the complete radial interval $(0,+\infty)$.
+
+The only well-known case so far, $\mathfrak{Re}(Y)\equiv1$, is fundamentally different. The absence of the decaying factor reduces the radial dependence to the ordinary Bessel behaviour. In particular,
+\[
+J_0(\hat\kappa r)=\mathcal O\!\left(r^{-1/2}\right),
+\]
+so that
+\[
+r\,|J_0(\hat\kappa r)|^2
+=
+\mathcal O(1)
+\]
+and the radial integral over $(0,+\infty)$ diverges. Thus
+\[
+\boxed{
+\check \kappa=0,
+\qquad
+\mathfrak{Re}(Y)\equiv1
+\qquad\Longrightarrow\qquad
+\mathrm{Energy}=+\infty.
+}
+\]
+\textcolor{red}{The already well-known Bessel-based analytical solutions are mathematically valid, but their infinite total energy makes them irrelevant for many practical applications. The new solutions with exponentially decreasing second radial factor is what removes this obstruction.}
+
+% ============================================================
+\section*{C) Numerical choices for the cylinder / POC}
+% ============================================================
+
+The numerical POC considered here is
+\[
+\boxed{
+\begin{aligned}
+m&=1,
+&\hat l&=\check l=\frac12,
+&l&=0,\\[1mm]
+z_{\max}-z_{\min}&\simeq\SI{31.5}{mm},
+&\hat\kappa&\simeq\SI{51.5}{m^{-1}},
+&\check\kappa&\simeq\SI{99.8}{m^{-1}},\\[1mm]
+\text{frequency of }\eta&=\SI{2.45}{GHz},
+&\text{cylinder diameter}&=\SI{80}{mm}.
+\end{aligned}
+}
+\]
+
+For these parameters,
+\[
+\boxed{
+X(r)=
+J_{1/2}(\hat\kappa r)\,
+\mathfrak{Re}\!\left(Y_{i/2}(i\check\kappa r)\right).
+}
+\]
+The controlled radial interval is
+\[
+\boxed{
+\SI{0.05}{mm}\le r\le\SI{39.5}{mm}.
+}
+\]
+On this interval, $X(r)$ keeps the same sign. The adaptive discretization of $X(r)$ gives
+\[
+\boxed{21\ \text{concentric rings per face}.}
+\]
+
+The explicit axial--temporal function used for the POC is
+\[
+\boxed{
+\eta(z,t)
+=
+\cos\!\left(
+\frac{\pi\left[z-\frac{z_{\max}+z_{\min}}{2}\right]}
+{z_{\max}-z_{\min}}
+\right)
+\cos\!\left(2\pi\,\SI{2.45}{GHz}\,t\right).
+}
+\]
+It satisfies
+\[
+\eta(z_{\min},t)=\eta(z_{\max},t)=0.
+\]
+With the natural choice of integration constant,
+\[
+\boxed{
+\bar\eta(z,t)
+=
+\frac{1}{2\pi\,\SI{2.45}{GHz}}
+\cos\!\left(
+\frac{\pi\left[z-\frac{z_{\max}+z_{\min}}{2}\right]}
+{z_{\max}-z_{\min}}
+\right)
+\sin\!\left(2\pi\,\SI{2.45}{GHz}\,t\right).
+}
+\]
+Therefore $\bar\eta$ also vanishes at both faces, whereas $\bar\eta_z$ has opposite signs at $z_{\min}$ and $z_{\max}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{POC_cylinder_ratio_correct.png}
+\caption{Illustrative view of the POC cylinder, the two ring-covered faces and the axial wave structure inside the glass.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{POC_X_plot_discretized.png}
+\caption{Radial function $X(r)$ for the numerical parameters retained for the POC, over the controlled interval $\SI{0.05}{mm}\le r\le\SI{39.5}{mm}$. The markers and stems show the 21-ring discretization used on each face; the corresponding radii are the selected values $r_i$.}
+\end{figure}
+
+% ============================================================
+\section*{D) Experimental configuration, RF connections and phase relation}
+% ============================================================
+
+A single RF source at \SI{2.45}{GHz} drives the complete system. The physical signal path is
+\[
+\boxed{
+\begin{array}{c}
+\text{control PC}\rightarrow\text{RF source}\rightarrow\text{PA}\rightarrow\text{dual directional coupler}
+\\[1mm]
+\downarrow
+\\[-1mm]
+\text{reciprocal weighted 21-branch network}\rightarrow\text{POC}
+\end{array}
+}
+\]
+
+The PA is physically connected in series between the RF source and the directional coupler. The coupler provides two measurement outputs: one proportional to the RF wave travelling toward the POC and one proportional to the RF wave travelling back from the POC. These two outputs are acquired coherently so that amplitude, phase and power can be followed during the experiment.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{POC_integrated_hardware.png}
+\caption{Integrated experimental RF bench. Control PC, RF source, PA, dual directional coupler, reciprocal weighted 21-branch network, coherent forward/reflected measurements, and the wired POC cylinder.}
+\end{figure}
+
+The reciprocal weighted network produces 21 simultaneous branches. For the branch connected to the ring located at $r_i$, the imposed amplitude is proportional to
+\[
+\boxed{|X(r_i)|.}
+\]
+Each branch then feeds the corresponding pair of rings through a reciprocal matching section and a differential section. With the sign convention retained for the POC,
+\[
+\boxed{
+ z_{\max}:0^\circ,
+\qquad
+ z_{\min}:180^\circ.
+}
+\]
+Thus, for every $r_i$, the two geometrically corresponding rings on the two faces are driven with the same amplitude and opposite phase.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{POC_branch_schematic_exact.png}
+\caption{Schematic view of the 21 weighted branches. The figure shows the branch amplitudes, their phase on one end face of the cylinder, and the correspondence between the branch index $i$, the selected radius $r_i$, and the target ring on the cylinder end.}
+\end{figure}
+
+If the powers measured at the directional-coupler reference plane are
+\[
+P_{\mathrm{fwd}}(t)
+\qquad\text{and}\qquad
+P_{\mathrm{rev}}(t),
+\]
+the instantaneous net power transferred toward the POC is
+\[
+\boxed{
+P_{\mathrm{net}}(t)
+=
+P_{\mathrm{fwd}}(t)-P_{\mathrm{rev}}(t).
+}
+\]
+The net transferred energy over $[t_0,t_1]$ is
+\[
+\boxed{
+E_{\mathrm{net}}
+=
+\int_{t_0}^{t_1}
+\left[P_{\mathrm{fwd}}(t)-P_{\mathrm{rev}}(t)\right]dt.
+}
+\]
+The complete 21-branch network must remain reciprocal so that energy returning from the POC can propagate back to this measurement plane instead of being dissipated before it is measured.
+
+% ============================================================
+\section*{E) Human-timescale amplitude increase or decrease as the superposition of two nearby exact solutions}
+% ============================================================
+
+A human-timescale amplitude increase - or decrease - can therefore be represented by combining two exact solutions whose temporal frequencies are extremely close and whose corresponding values of $z_{\min}$ and $z_{\max}$ are also extremely close. Here ``human-timescale'' means an amplitude evolution over a couple of seconds or minutes, whereas the carrier oscillation is governed by a frequency of order $2\pi\times\SI{2.45}{GHz}$.
+
+To describe a simple monotonic growth (or decline) interval, consider
+\[
+\boxed{
+\sin(a t)\cos(b t)
+=
+\frac12\left[
+\sin((b+a)t)-\sin((b-a)t)
+\right],
+}
+\]
+where $\sin(a t)$ is the human-timescale amplitude envelope and $\cos(b t)$ the very fast oscillation. The envelope grows monotonically from 0 to 1 on the interval $0\le at\le\pi/2$;
+whereas it declines from 1 to 0 on the interval $\pi/2\le at\le\pi$.
+
+For the solution of maximum amplitude, the temporal frequency $b$ and the axial boundaries satisfy
+\[
+\boxed{
+\frac{b^2}{c^2}
+=
+\left(\frac{\pi}{z_{\max}-z_{\min}}\right)^2
++
+\hat\kappa^2-\check\kappa^2.
+}
+\]
+Now introduce two neighbouring exact solutions with frequencies
+\[
+b_+=b+a,
+\qquad
+b_-=b-a.
+\]
+Their exact axial intervals are chosen so that
+\[
+\boxed{
+\frac{b_+^2}{c^2}
+=
+\left(\frac{\pi}{z_{\max}^{+}-z_{\min}^{+}}\right)^2
++
+\hat\kappa^2-\check\kappa^2,
+}
+\]
+and
+\[
+\boxed{
+\frac{b_-^2}{c^2}
+=
+\left(\frac{\pi}{z_{\max}^{-}-z_{\min}^{-}}\right)^2
++
+\hat\kappa^2-\check\kappa^2.
+}
+\]
+The two intervals may be taken with the same centre as the interval of maximum amplitude,
+\[
+\frac{z_{\max}^{+}+z_{\min}^{+}}{2}
+=
+\frac{z_{\max}^{-}+z_{\min}^{-}}{2}
+=
+\frac{z_{\max}+z_{\min}}{2}.
+\]
+Because $a\ll b$,
+\[
+z_{\max}^{+}-z_{\min}^{+}
+\simeq
+z_{\max}-z_{\min}
+\simeq
+z_{\max}^{-}-z_{\min}^{-}.
+\]
+Therefore the two exact solutions have almost the same axial spatial profile.
+
+They can be written as
+\[
+\eta_+(z,t)
+=
+\cos\!\left(
+\frac{\pi\left[z-\frac{z_{\max}+z_{\min}}{2}\right]}
+{z_{\max}^{+}-z_{\min}^{+}}
+\right)
+\sin((b+a)t),
+\]
+\[
+\eta_-(z,t)
+=
+-\cos\!\left(
+\frac{\pi\left[z-\frac{z_{\max}+z_{\min}}{2}\right]}
+{z_{\max}^{-}-z_{\min}^{-}}
+\right)
+\sin((b-a)t).
+\]
+Each of these is an exact member of the analytical family, but each one has its own slightly shifted pair of zero-boundaries:
+\[
+\eta_+(z_{\min}^{+},t)=\eta_+(z_{\max}^{+},t)=0,
+\]
+\[
+\eta_-(z_{\min}^{-},t)=\eta_-(z_{\max}^{-},t)=0.
+\]
+
+In the common interior region, the two axial profiles are almost identical. Replacing them, to first order, by the nominal profile gives
+\[
+\frac12\left[\eta_+(z,t)+\eta_-(z,t)\right]
+\simeq
+\cos\!\left(
+\frac{\pi\left[z-\frac{z_{\max}+z_{\min}}{2}\right]}
+{z_{\max}-z_{\min}}
+\right)
+\sin(a t)\cos(b t).
+\]
+This is precisely a fast oscillation multiplied by a slowly increasing amplitude.
+
+This gives a simple analytical interpretation of a human-timescale power ramp or decline: the electrodes slowly modify the boundary excitation, while the field inside the cylinder remains, to very high accuracy, a superposition of solutions belonging to the same analytical family and differing only infinitesimally in their axial boundary positions and temporal frequencies. Energy transfer (in and out) is therefore facilitated.
+
+\end{document}
